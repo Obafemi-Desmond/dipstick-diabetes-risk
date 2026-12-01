@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}Risk assessment{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Risk assessment</h1>
+  <p class="muted">Based on the details entered</p>
+  <div class="score band-{{ r.risk_band|lower }}">
+    <div>
+      <div class="label">Risk score</div>
+      <div class="big">{{ r.risk_score|pct }}<span>/100</span></div>
+    </div>
+    <div class="bandbox">
+      <div class="label">Risk band</div>
+      <div class="band">{{ r.risk_band|upper }}</div>
+    </div>
+  </div>
+  <p class="advice">
+  {% if r.risk_band == 'High' %}Laboratory-indicated diabetes is likely. Prioritise a blood glucose test today.
+  {% elif r.risk_band == 'Moderate' %}Above the screening threshold. Refer for a blood glucose test.
+  {% else %}Below the screening threshold. Test as clinically indicated.{% endif %}
+  </p>
+
+  <h2>Main contributing factors</h2>
+  <p class="muted small">Bars to the right raised the score and bars to the left lowered it (SHAP values, in points out of 100).</p>
+  <div class="shap">
+  {% for c in r.contributions %}
+    <div class="row">
+      <span class="name">{{ c.label }}</span>
+      <span class="track">
+        <span class="mid"></span>
+        {% set w = (50 * (c.value|abs) / maxabs)|round(1) %}
+        {% if c.value >= 0 %}<span class="bar up" style="left:50%;width:{{ w }}%"></span>
+        {% else %}<span class="bar down" style="left:{{ 50 - w }}%;width:{{ w }}%"></span>{% endif %}
+      </span>
+      <span class="val">{{ '%+.1f'|format(100 * c.value) }}</span>
+    </div>
+  {% endfor %}
+  </div>
+
+  <div class="warn">Screening aid only. Confirm with a laboratory blood glucose test before any diagnosis.</div>
+  <a class="btn" href="{{ url_for('index') }}">New prediction</a>
+  <p class="muted small model">Model {{ r.model_id }} ({{ r.algorithm }}). Bands are Low below {{ r.threshold|pct }}, Moderate from {{ r.threshold|pct }} and High from {{ r.high_cut|pct }}.</p>
+</section>
+{% endblock %}

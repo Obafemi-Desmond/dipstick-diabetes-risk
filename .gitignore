@@ -1,0 +1,35 @@
+# Study data and benchmark data are never committed
+data/*
+!data/README.md
+benchmark/*
+!benchmark/README.md
+
+# Patient-level outputs written by the scripts when run with the data
+code/results/cache/
+code/results/consistency_inputs.csv
+code/results/final_model_predictions.csv
+code/results/shap_values.npy
+code/results/shap_data.npy
+code/results/*_log.txt
+
+# Application instances hold the database, prediction log, secret key and admin password
+code/app/instance/
+code/app/test_instance/
+
+# Generated figures
+figures/
+
+# Python and editor clutter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+.claude/
+*.docx
+*.pptx
+*.pdf
+Thumbs.db
+.DS_Store

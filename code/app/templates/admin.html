@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Administrator{% endblock %}
+{% block nav %}<a href="{{ url_for('index') }}">Prediction</a>
+<form class="inline" method="post" action="{{ url_for('admin_logout') }}"><button class="link">Log out</button></form>{% endblock %}
+{% block content %}
+<section class="card">
+  <h1>Usage statistics</h1>
+  <div class="stats">
+    <div><span class="num">{{ total }}</span><span class="label">Predictions</span></div>
+    {% for b in ['Low','Moderate','High'] %}
+    <div class="band-{{ b|lower }}"><span class="num">{{ bands.get(b, 0) }}</span><span class="label">{{ b }} risk</span></div>
+    {% endfor %}
+  </div>
+  <table>
+    <thead><tr><th>Date</th><th>Predictions</th><th>Mean response (ms)</th></tr></thead>
+    <tbody>{% for d in days %}<tr><td>{{ d.day }}</td><td>{{ d.n }}</td><td>{{ '%.0f'|format(d.ms) }}</td></tr>
+    {% else %}<tr><td colspan="3">No predictions yet</td></tr>{% endfor %}</tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h1>Models</h1>
+  <table>
+    <thead><tr><th>ID</th><th>File</th><th>Algorithm</th><th>CV AUC-ROC</th><th>Uploaded</th><th>Predictions</th><th></th></tr></thead>
+    <tbody>
+    {% for m in models %}
+      <tr {% if m.is_active %}class="active"{% endif %}>
+        <td>{{ m.model_id }}</td><td class="file">{{ m.file_name }}</td><td>{{ m.algorithm }}</td>
+        <td>{{ '%.3f'|format(m.cv_auc_roc) if m.cv_auc_roc is not none else '' }}</td>
+        <td>{{ m.uploaded_at }}</td><td>{{ m.n }}</td>
+        <td>{% if m.is_active %}<strong>In use</strong>{% else %}
+          <form method="post" action="{{ url_for('admin_activate', model_id=m.model_id) }}">
+            <input type="hidden" name="csrf" value="{{ csrf }}"><button class="btn small">Restore</button></form>{% endif %}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <h2>Upload a retrained model</h2>
+  <form method="post" action="{{ url_for('admin_upload') }}" enctype="multipart/form-data" class="upload">
+    <input type="hidden" name="csrf" value="{{ csrf }}">
+    <input type="file" name="model_file" accept=".joblib" required>
+    <button class="btn" type="submit">Upload and use</button>
+  </form>
+  <p class="muted small">The file must be a model saved by train_models.py. It is checked before it replaces the model in use, and the service keeps running.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,24 @@
+id,test,expected,actual,result
+FT01,Open the input form,Form with five inputs is shown,"HTTP 200, five inputs present",Pass
+FT02,"Submit valid details (55, female, random, glucose ++, ketones negative)","Risk score, risk band, explanation and disclaimer shown","HTTP 200, all four elements shown",Pass
+FT03,Age left blank,Rejected with a clear message,"HTTP 400, message shown, no prediction",Pass
+FT04,Age of 150,Rejected with a clear message,"HTTP 400, message shown, no prediction",Pass
+FT05,Age of 12 (under 18),Rejected with a clear message,"HTTP 400, message shown, no prediction",Pass
+FT06,Age typed as text (abc),Rejected with a clear message,"HTTP 400, message shown, no prediction",Pass
+FT07,Sex not selected,Rejected with a clear message,"HTTP 400, message shown, no prediction",Pass
+FT08,Type of test not selected,Rejected with a clear message,"HTTP 400, message shown, no prediction",Pass
+FT09,Urine glucose outside the dipstick scale (9),Rejected with a clear message,"HTTP 400, message shown, no prediction",Pass
+FT10,Submit an empty form,All five problems listed,"HTTP 400, 5 messages",Pass
+FT11,Invalid request to the JSON interface,HTTP 400 with error list,"HTTP 400, 5 errors",Pass
+FT12,Open the administrator area without logging in,Redirected to login page,HTTP 302 to login,Pass
+FT13,Log in with a wrong password,Access refused,"HTTP 401, refused",Pass
+FT14,Log in with the correct password,Dashboard shown,"HTTP 200, dashboard shown",Pass
+FT15,Make one prediction and reload the dashboard,Prediction count rises by one,202 to 203,Pass
+FT16,Inspect the prediction_log table,No patient details stored,"Columns log_id, model_id, requested_at, risk_band, response_time_ms",Pass
+FT17,Inspect the stored administrator password,"Salted hash, not plain text",scrypt:32768:8:1 hash,Pass
+FT18,Upload a file that is not a model (.txt),"Rejected, model in use unchanged",Rejected with message,Pass
+FT19,Upload a damaged .joblib file,"Rejected, model in use unchanged","Rejected, model 1 still in use",Pass
+FT20,Upload without the form's security token,Request refused,HTTP 400,Pass
+FT21,Upload a valid retrained model while the server runs,"New model used at once, no restart",Live server answered with model 2 (Random Forest),Pass
+FT22,Restore the earlier model,Model 1 used again,Live server answered with model 1,Pass
+FT23,Log out and reopen the administrator area,Redirected to login page,HTTP 302 to login,Pass

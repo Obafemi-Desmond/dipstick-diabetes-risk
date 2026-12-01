@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Administrator login{% endblock %}
+{% block nav %}<a href="{{ url_for('index') }}">Prediction</a>{% endblock %}
+{% block content %}
+<section class="card narrow">
+  <h1>Administrator login</h1>
+  {% if error %}<div class="errors" role="alert">{{ error }}</div>{% endif %}
+  <form method="post">
+    <label>Username <input name="username" autocomplete="username" required></label>
+    <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn" type="submit">Log in</button>
+  </form>
+</section>
+{% endblock %}

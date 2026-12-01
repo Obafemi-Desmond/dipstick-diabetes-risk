@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h1>Patient details</h1>
+  <p class="muted">Enter the patient's details and urine dipstick results below.</p>
+  {% if errors %}
+  <div class="errors" role="alert"><strong>Please correct the following.</strong>
+    <ul>{% for e in errors %}<li>{{ e }}</li>{% endfor %}</ul></div>
+  {% endif %}
+  <form method="post" action="{{ url_for('predict_page') }}" novalidate>
+    <div class="grid">
+      <label>Age (years)
+        <input type="number" name="age" min="18" max="110" step="1" value="{{ form.get('age','') }}" required>
+      </label>
+      <label>Sex
+        <select name="sex" required>
+          <option value="">Select</option>
+          <option value="F" {% if form.get('sex')=='F' %}selected{% endif %}>Female</option>
+          <option value="M" {% if form.get('sex')=='M' %}selected{% endif %}>Male</option>
+        </select>
+      </label>
+      <label class="span2">Type of glucose test requested
+        <select name="test_type" required>
+          <option value="">Fasting or random</option>
+          <option value="fasting" {% if form.get('test_type')=='fasting' %}selected{% endif %}>Fasting blood sugar (FBS)</option>
+          <option value="random" {% if form.get('test_type')=='random' %}selected{% endif %}>Random blood sugar (RBS)</option>
+        </select>
+      </label>
+    </div>
+    <h2>Urine dipstick results</h2>
+    <div class="grid">
+      {% for field, label in [('urine_glucose','Glucose'), ('urine_ketone','Ketones')] %}
+      <label>{{ label }}
+        <select name="{{ field }}" required>
+          <option value="">Select</option>
+          {% for d in dipstick %}<option value="{{ loop.index0 }}" {% if form.get(field)==loop.index0|string %}selected{% endif %}>{{ d }}</option>{% endfor %}
+        </select>
+      </label>
+      {% endfor %}
+    </div>
+    <button type="submit" class="btn">Predict risk</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,30 @@
+{
+ "environment": {
+  "python": "3.13.7",
+  "os": "Windows-11-10.0.26200-SP0",
+  "cpu": "Intel64 Family 6 Model 126 Stepping 5, GenuineIntel",
+  "server": "Flask development server"
+ },
+ "consistency": {
+  "records_checked": 200,
+  "records_skipped_missing_dipstick": 3,
+  "max_abs_difference": 1.1102230246251565e-16,
+  "identical_to_1e-9": 200,
+  "band_agreement": 200
+ },
+ "response_time_ms": {
+  "first_request": 1086.7657000017061,
+  "requests": 199,
+  "client_mean": 52.621023618037306,
+  "client_median": 47.757000000274274,
+  "client_p95": 112.46459999856596,
+  "client_max": 218.64320000167936,
+  "server_mean": 7.491727135646983,
+  "server_p95": 10.041730001830727,
+  "within_2s": 199
+ },
+ "functional": {
+  "cases": 23,
+  "passed": 23
+ }
+}

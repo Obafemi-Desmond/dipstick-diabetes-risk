@@ -1,0 +1,7 @@
+{
+ "age_mannwhitney_p": 0.011195426436227054,
+ "male_chi2_p": 0.8146135201848566,
+ "fasting_chi2_p": 0.05883843261581641,
+ "outcome_chi2_p": 0.05594306987497959,
+ "glucose_mannwhitney_p": 0.1716133018740521
+}
